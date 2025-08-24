@@ -1,0 +1,122 @@
+window#waybar {
+	background-color: transparent;
+	color: #cdd6f4;
+	transition: background-color 0.5s;
+	font-family: FiraCode Nerd Font, "Symbols Nerd Font";
+	font-size: 10pt;
+}
+
+/* Рабочие места */
+#workspaces {
+background: #28283c;
+border-radius: 8px;
+margin: 0px 6px;
+padding: 0 6px;
+}
+
+#workspaces {
+	margin-top: 7px;
+}
+
+#workspaces button {
+padding: 0 6px;
+background: #28283c;
+border-radius:8px;
+font-weight: 800;
+color: #908caa;
+}
+#workspaces button.focused {
+color: #9ccfd8;
+}
+/*#workspaces button:hover {
+background: rgba(69, 71, 90, 0.65);
+color: #cdd6f4;
+}*/
+
+/* Островок часов с иконкой */
+#custom-dateimg,
+#custom-clockimg,
+#clock {
+background: #28283c;
+padding: 5px 6px;
+margin: 0;
+margin-top: 7px;
+}
+#custom-clockimg {
+background: #28283c;
+border-radius: 8px 0 0 8px; /* левый край */
+}
+
+#custom-dateimg{
+	background: #28283c;
+	border-radius: 0 8px 8px 0; /* левый край */
+}
+
+/* Системный островок: сеть, bt, батарея, звук, трей, питание */
+#network,
+#bluetooth,
+#battery,
+#tray,
+#pulseaudio {
+background: #28283c;
+padding: 0 6px;
+margin: 0;
+margin-top: 7px;
+}
+
+#custom-powermenu {
+background: #28283c;
+padding: 0 6px;
+margin: 0;
+}
+
+
+#bluetooth {
+border-radius: 8px 0 0 8px;
+}
+#network
+#battery
+#pulseaudio
+
+#bluetooth {
+color: #f9e2af;
+}
+
+#network {
+color: #f9e2af;
+}
+
+#battery {
+color: #cba6f7;
+}
+
+#pulseaudio {
+color: #fab387;
+}
+
+
+/* Правый край островка */
+#custom-powermenu {
+color: #89b4fa;
+margin-right: 6px;
+}
+
+#custom-powermenu{
+	margin-top: 7px;
+	color: #cdd6f4;
+	border-radius: 0 8px 8px 0;
+	margin-right: 6px;
+}
+
+/* Hover */
+#network:hover,
+#bluetooth:hover,
+#battery:hover,
+#pulseaudio:hover,
+#tray:hover,
+#custom-powermenu:hover,
+#clock:hover {
+	background-color: #3a3a55;
+}
+
+

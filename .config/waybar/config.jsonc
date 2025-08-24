@@ -1,0 +1,146 @@
+{
+    "position": "top", // Waybar position (top|bottom|left|right)
+    "layer": "bottom",
+    "modules-left": ["niri/workspaces"],
+    "modules-center": ["custom/clockimg", "clock", "custom/dateimg"],
+    "modules-right": ["bluetooth", "network", "battery", "pulseaudio","tray","custom/powermenu",],
+    "sway/scratchpad": {
+      "format": "󱂬 {count}"
+    },
+    "pulseaudio": {
+    	"format": "{icon} {volume}%{format_source}",
+    	"format-muted": "{format_source}",
+    	"format-icons": ["", "", ""],
+		"format-source": "",
+		"format-source-muted": " ",
+		"on-click": "swayosd-client --output-volume mute-toggle",
+		"on-click-right": "flatpak run com.saivert.pwvucontrol"
+    },
+    "sway/workspaces": {
+      "format": "{name}{windows}",
+      "format-window-separator": "|",
+      "window-rewrite-default": " {class} ",
+      "window-format": "<span color='#e0e0e0'>{name}</span>",
+      "window-rewrite": {
+        "class<firefox>": " 󰈹 ",
+        "class<spotify>": " 󰓇 ",
+        "class<kitty>": "  ",
+        "class<vesktop>": "  ",
+        "class<kitty> title<nvim.*>": "  ",
+        "class<kitty> title<htop.*>": "  ",
+        "class<kitty> title<yazi.*>": " 󰈔 ",
+        "class<kitty> title<cava.*>": " 󰝪 ",
+        "class<kitty> title<man.*>": "  ",
+        "class<steam>": "  ",
+        "class<.*.bottles>": " 󰡔 ",
+        "class<heroic>": " 󱢾 ",
+        "class<org.gnome.Calculator>": " 󰪚 ",
+        "class<org.gnome.Builder>": "  ",
+        "class<io.github.idevecore.Valuta>": "  ",
+        "class<io.github.fizzyizzy05.binary>": "  ",
+        "class<org.gnome.Loupe>": " 󰋩 ",
+        "class<com.saivert.pwvucontrol>": " 󰕾 ",
+        "class<org.qbittorrent.qBittorrent>": "  ",
+        "class<VSCodium>": "  ",
+        "class<libreoffice-writer>": "  ",
+        "class<libreoffice-math>": "  ",
+        "class<libreoffice-calc>": "  ",
+        "class<libreoffice-base>": "  ",
+        "class<libreoffice-impress>": "  ",
+        "class<libreoffice-draw>": "  ",
+        "class<libreoffice>": "  ",
+        "class<libreoffice-startcenter>": "  ",
+        "class<soffice>": "  ",
+        "class<vlc>": " 󰕼 "
+      }
+    },
+    "niri/workspaces": {
+        "format": "{icon}",
+        "format-icons": {
+            "active": "<big></big> ",
+            "default": "<small></small>"
+        }
+    },
+
+    "custom/powermenu": {
+	
+        "format": "⭘ ",
+        "on-click": "wlogout",
+        "tooltip": false
+    },
+        "custom/clockimg": {
+        "format": " 󱛡",
+        "tooltip": false
+    },
+    	"custom/dateimg": {
+	"format": " ",
+	"tooltip": false
+	},
+
+    "bluetooth": {
+        "format": " 󰂯",
+        "format-disabled": " 󰂲",
+        "format-connected": " 󰂱",
+        "on-click": "blueman-manager",
+    },
+
+    "network": {
+        "format-wifi": "   {essid}",
+        "format-ethernet": "   Ethernet",
+        "format-linked": "   Linked (No IP)",
+        "format-disconnected": "   Disconnected",
+        "tooltip": false,
+        "on-click": "kitty nmtui",
+    },
+
+    "battery": {
+        "states": {
+            "good": 85,
+            "warning": 30,
+            "critical": 15
+        },
+        "format": "{icon}  {capacity}%",
+        "format-full": "{icon}  {capacity}%",
+        "format-plugged": "  {capacity}%",
+        "format-charging": "  {capacity}%",
+        "format-alt": "{icon} {capacity}%",
+        "format-icons": [" ", " ", " ", " ", " "],
+        "tooltip-format": "{time}",
+	"on-scroll-up": "brightnessctl -c backlight set +5",
+        "on-scroll-down": "brightnessctl -c backlight set 5-",
+	"on-click": "~/.config/niri/scripts/toggle_wlsunset.sh"
+    },
+
+    "pulseaudio": {
+        "format": "{icon}  {volume}%",
+        "format-muted": "   {volume}%",
+        "format-bluetooth": "  {volume}%",
+        "format-bluetooth-muted": "   {volume}%",
+        "format-icons": {
+            "headphone": " ",
+            "headset": " ",
+            "default": [" "],
+        },
+        "on-click": "pavucontrol",
+    },
+
+    "clock": {
+        "format": "{:%a %d/%m/%Y / %H:%M}",
+        "tooltip-format": "<span size='15000'><tt>{calendar}</tt></span>",
+        "calendar": {
+            "mode": "month",
+            "format": {
+                "months": "<span color='#F5C2E7'><b>{}</b></span>",
+                "weekdays": "<span color='#89B4FA'><b>{}</b></span>",
+                "days": "<span color='#CDD6F4'><b>{}</b></span>",
+                "today": "<span color='#F9E2AF'><b>{}</b></span>",
+            }
+        },
+        "on-click": "swaync-client -t -sw",
+    },
+
+    "tray": { 
+    	"spacing": 10,
+    }
+}
+
